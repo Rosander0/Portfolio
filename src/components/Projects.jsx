@@ -3,6 +3,7 @@ import { portfolioData } from "../data/portfolioData";
 
 export default function Projects() {
   const { projectsSection } = portfolioData;
+  const chipTitleLines = projectsSection.chipCoreTitle.split("\n");
 
   return (
     <section
@@ -19,9 +20,12 @@ export default function Projects() {
       <div className="chip" aria-label="Project portfolio">
         <div className="chip-core">
           <span>
-            PROJECT
-            <br />
-            IC
+            {chipTitleLines.map((line, idx) => (
+              <React.Fragment key={line}>
+                {idx > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
           </span>
           <small>{projectsSection.chipCoreMeta}</small>
         </div>
@@ -32,17 +36,23 @@ export default function Projects() {
             className={`project-port port-${parseInt(port.id, 10)}`}
           >
             <span className="port-number">{port.id}</span>
-            <div>
+            <div className="port-body">
               <h3>{port.title}</h3>
-              <p>{port.description}</p>
-              <a
-                href={port.url}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${port.title} source code`}
-              >
-                {port.linkText} <span aria-hidden="true">↗</span>
-              </a>
+              {port.stack && <p className="port-stack">{port.stack}</p>}
+              <p className="port-desc">{port.description}</p>
+              <div className="port-links">
+                {port.links.map((link) => (
+                  <a
+                    key={link.url}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${port.title} — ${link.label}`}
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
             </div>
             {port.status && <span className="active-tag">{port.status}</span>}
           </article>

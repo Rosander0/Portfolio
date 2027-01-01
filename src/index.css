@@ -105,6 +105,8 @@ button:focus-visible {
   font-family: var(--display);
   font-weight: 700;
   color: var(--pcb-navy);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -141,6 +143,7 @@ nav a {
   letter-spacing: 0.01em;
   padding: 8px 16px;
   border-radius: 9999px;
+  white-space: nowrap;
   transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease, transform 0.15s ease;
 }
 
@@ -429,18 +432,41 @@ h1 em {
   font-weight: 700;
 }
 
+.port-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .project-port h3 {
   margin-top: 2px;
+  padding-right: 54px;
   font-size: 24px;
   letter-spacing: -0.045em;
   color: var(--pcb-navy);
 }
 
-.project-port p {
+.port-stack {
+  margin: 6px 0 0;
+  color: var(--solder-mask);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.port-desc {
   margin: 10px 0 18px;
   font-size: 13.5px;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--ink-muted);
+}
+
+.port-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: auto;
 }
 
 .project-port a {
@@ -448,9 +474,9 @@ h1 em {
   align-items: center;
   gap: 4px;
   color: var(--solder-mask);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   transition: color 0.2s ease;
 }
 
@@ -470,6 +496,130 @@ h1 em {
   font-weight: 700;
   letter-spacing: 0.1em;
   border-radius: 2px;
+}
+
+/* Open Source Section */
+.opensource {
+  max-width: none;
+  background: #e8f0ef;
+  border-bottom: 1px solid rgba(17, 42, 59, 0.1);
+  padding-left: max(34px, calc((100vw - 1192px) / 2));
+  padding-right: max(34px, calc((100vw - 1192px) / 2));
+}
+
+.opensource .section-heading h2 {
+  color: var(--pcb-navy);
+}
+
+.opensource .section-heading > p:last-child {
+  color: var(--ink-muted);
+}
+
+.oss-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  margin-top: 48px;
+}
+
+.oss-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px;
+}
+
+.oss-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.oss-header h3 {
+  margin-top: 8px;
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  color: var(--pcb-navy);
+  overflow-wrap: anywhere;
+}
+
+.oss-badge {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  color: var(--paper-white);
+  background: var(--pcb-navy);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border-radius: 2px;
+}
+
+.oss-summary {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-muted);
+}
+
+.oss-highlights {
+  display: grid;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 2px solid var(--copper);
+}
+
+.oss-highlights div {
+  display: grid;
+  grid-template-columns: minmax(110px, 132px) 1fr;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(17, 42, 59, 0.12);
+}
+
+.oss-highlights div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.oss-highlights span {
+  color: var(--solder-mask);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+
+.oss-highlights p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.oss-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.oss-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--solder-mask);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--copper);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease;
+}
+
+.oss-links a:hover {
+  color: var(--copper);
 }
 
 /* Details / About Section */
@@ -672,13 +822,23 @@ h1 em {
   .site-header {
     padding: 8px 14px;
     border-radius: 20px;
+    gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 12px;
   }
   nav {
     gap: 2px;
   }
   nav a {
-    padding: 6px 10px;
-    font-size: 12.5px;
+    padding: 6px 9px;
+    font-size: 12px;
   }
   .board-section {
     padding: 68px 20px;
@@ -686,6 +846,11 @@ h1 em {
   .hero {
     min-height: 560px;
     padding-top: 65px;
+  }
+  .route-hero {
+    width: 90px;
+    height: 120px;
+    opacity: 0.4;
   }
   .hero-grid {
     grid-template-columns: 1fr;
@@ -698,7 +863,8 @@ h1 em {
   .scroll-cue {
     margin-top: 46px;
   }
-  .projects {
+  .projects,
+  .opensource {
     padding-left: 20px;
     padding-right: 20px;
   }
@@ -713,6 +879,23 @@ h1 em {
   }
   .project-port {
     min-height: 180px;
+  }
+  .oss-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .oss-card {
+    padding: 24px;
+    box-shadow: 7px 7px 0 var(--signal-cyan);
+  }
+  .oss-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .oss-highlights div,
+  .skill-groups div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   .details {
     padding-top: 80px;
@@ -734,6 +917,16 @@ h1 em {
   }
   .route-detail {
     opacity: 0.45;
+  }
+}
+
+@media (max-width: 540px) {
+  .brand-name {
+    display: none;
+  }
+  nav a {
+    padding: 6px 8px;
+    font-size: 11.5px;
   }
 }
 

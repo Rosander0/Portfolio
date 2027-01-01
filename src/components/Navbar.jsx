@@ -12,10 +12,11 @@ export default function Navbar() {
             <span className="brand-mark" aria-hidden="true">
               VP
             </span>
-            <span>Vraj Prajapati</span>
+            <span className="brand-name">Vraj Prajapati</span>
           </a>
           <nav aria-label="Primary navigation">
             <a href="#projects">Projects</a>
+            <a href="#open-source">Open Source</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
           </nav>
